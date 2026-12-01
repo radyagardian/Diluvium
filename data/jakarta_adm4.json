@@ -1,0 +1,1317 @@
+{
+  "31.71": [
+    {
+      "code": "31.71.01.1001",
+      "kelurahan": "Gambir",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.01.1002",
+      "kelurahan": "Cideng",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.01.1003",
+      "kelurahan": "Petojo Utara",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.01.1004",
+      "kelurahan": "Petojo Selatan",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.01.1005",
+      "kelurahan": "Kebon Kelapa",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.01.1006",
+      "kelurahan": "Duri Pulo",
+      "kecamatan": "Gambir"
+    },
+    {
+      "code": "31.71.02.1001",
+      "kelurahan": "Pasar Baru",
+      "kecamatan": "Sawah Besar"
+    },
+    {
+      "code": "31.71.02.1002",
+      "kelurahan": "Karang Anyar",
+      "kecamatan": "Sawah Besar"
+    },
+    {
+      "code": "31.71.02.1003",
+      "kelurahan": "Kartini",
+      "kecamatan": "Sawah Besar"
+    },
+    {
+      "code": "31.71.02.1004",
+      "kelurahan": "Gunung Sahari Utara",
+      "kecamatan": "Sawah Besar"
+    },
+    {
+      "code": "31.71.02.1005",
+      "kelurahan": "Mangga Dua Selatan",
+      "kecamatan": "Sawah Besar"
+    },
+    {
+      "code": "31.71.03.1001",
+      "kelurahan": "Kemayoran",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1002",
+      "kelurahan": "Kebon Kosong",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1003",
+      "kelurahan": "Harapan Mulia",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1004",
+      "kelurahan": "Serdang",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1005",
+      "kelurahan": "Gunung Sahari Selatan",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1006",
+      "kelurahan": "Cempaka Baru",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1007",
+      "kelurahan": "Sumur Batu",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.03.1008",
+      "kelurahan": "Utan Panjang",
+      "kecamatan": "Kemayoran"
+    },
+    {
+      "code": "31.71.04.1001",
+      "kelurahan": "Senen",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.04.1002",
+      "kelurahan": "Kenari",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.04.1003",
+      "kelurahan": "Paseban",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.04.1004",
+      "kelurahan": "Kramat",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.04.1005",
+      "kelurahan": "Kwitang",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.04.1006",
+      "kelurahan": "Bungur",
+      "kecamatan": "Senen"
+    },
+    {
+      "code": "31.71.05.1001",
+      "kelurahan": "Cempaka Putih Timur",
+      "kecamatan": "Cempaka Putih"
+    },
+    {
+      "code": "31.71.05.1002",
+      "kelurahan": "Cempaka Putih Barat",
+      "kecamatan": "Cempaka Putih"
+    },
+    {
+      "code": "31.71.05.1003",
+      "kelurahan": "Rawasari",
+      "kecamatan": "Cempaka Putih"
+    },
+    {
+      "code": "31.71.06.1001",
+      "kelurahan": "Menteng",
+      "kecamatan": "Menteng"
+    },
+    {
+      "code": "31.71.06.1002",
+      "kelurahan": "Pegangsaan",
+      "kecamatan": "Menteng"
+    },
+    {
+      "code": "31.71.06.1003",
+      "kelurahan": "Cikini",
+      "kecamatan": "Menteng"
+    },
+    {
+      "code": "31.71.06.1004",
+      "kelurahan": "Gondangdia",
+      "kecamatan": "Menteng"
+    },
+    {
+      "code": "31.71.06.1005",
+      "kelurahan": "Kebon Sirih",
+      "kecamatan": "Menteng"
+    },
+    {
+      "code": "31.71.07.1001",
+      "kelurahan": "Gelora",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1002",
+      "kelurahan": "Bendungan Hilir",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1003",
+      "kelurahan": "Karet Tengsin",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1004",
+      "kelurahan": "Petamburan",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1005",
+      "kelurahan": "Kebon Melati",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1006",
+      "kelurahan": "Kebon Kacang",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.07.1007",
+      "kelurahan": "Kampung Bali",
+      "kecamatan": "Tanah Abang"
+    },
+    {
+      "code": "31.71.08.1001",
+      "kelurahan": "Johar Baru",
+      "kecamatan": "Johar Baru"
+    },
+    {
+      "code": "31.71.08.1002",
+      "kelurahan": "Kampung Rawa",
+      "kecamatan": "Johar Baru"
+    },
+    {
+      "code": "31.71.08.1003",
+      "kelurahan": "Galur",
+      "kecamatan": "Johar Baru"
+    },
+    {
+      "code": "31.71.08.1004",
+      "kelurahan": "Tanah Tinggi",
+      "kecamatan": "Johar Baru"
+    }
+  ],
+  "31.72": [
+    {
+      "code": "31.72.01.1001",
+      "kelurahan": "Penjaringan",
+      "kecamatan": "Penjaringan"
+    },
+    {
+      "code": "31.72.01.1002",
+      "kelurahan": "Kamal Muara",
+      "kecamatan": "Penjaringan"
+    },
+    {
+      "code": "31.72.01.1003",
+      "kelurahan": "Kapuk Muara",
+      "kecamatan": "Penjaringan"
+    },
+    {
+      "code": "31.72.01.1004",
+      "kelurahan": "Pejagalan",
+      "kecamatan": "Penjaringan"
+    },
+    {
+      "code": "31.72.01.1005",
+      "kelurahan": "Pluit",
+      "kecamatan": "Penjaringan"
+    },
+    {
+      "code": "31.72.02.1001",
+      "kelurahan": "Tanjung Priok",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1002",
+      "kelurahan": "Sunter Jaya",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1003",
+      "kelurahan": "Papanggo",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1004",
+      "kelurahan": "Sungai Bambu",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1005",
+      "kelurahan": "Kebon Bawang",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1006",
+      "kelurahan": "Sunter Agung",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.02.1007",
+      "kelurahan": "Warakas",
+      "kecamatan": "Tanjung Priok"
+    },
+    {
+      "code": "31.72.03.1001",
+      "kelurahan": "Koja",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.03.1002",
+      "kelurahan": "Tugu Utara",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.03.1003",
+      "kelurahan": "Lagoa",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.03.1004",
+      "kelurahan": "Rawa Badak Utara",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.03.1005",
+      "kelurahan": "Tugu Selatan",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.03.1006",
+      "kelurahan": "Rawa Badak Selatan",
+      "kecamatan": "Koja"
+    },
+    {
+      "code": "31.72.04.1001",
+      "kelurahan": "Cilincing",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1002",
+      "kelurahan": "Sukapura",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1003",
+      "kelurahan": "Marunda",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1004",
+      "kelurahan": "Kalibaru",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1005",
+      "kelurahan": "Semper Timur",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1006",
+      "kelurahan": "Rorotan",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.04.1007",
+      "kelurahan": "Semper Barat",
+      "kecamatan": "Cilincing"
+    },
+    {
+      "code": "31.72.05.1001",
+      "kelurahan": "Pademangan Timur",
+      "kecamatan": "Pademangan"
+    },
+    {
+      "code": "31.72.05.1002",
+      "kelurahan": "Pademangan Barat",
+      "kecamatan": "Pademangan"
+    },
+    {
+      "code": "31.72.05.1003",
+      "kelurahan": "Ancol",
+      "kecamatan": "Pademangan"
+    },
+    {
+      "code": "31.72.06.1001",
+      "kelurahan": "Kelapa Gading Timur",
+      "kecamatan": "Kelapa Gading"
+    },
+    {
+      "code": "31.72.06.1002",
+      "kelurahan": "Pegangsaan Dua",
+      "kecamatan": "Kelapa Gading"
+    },
+    {
+      "code": "31.72.06.1003",
+      "kelurahan": "Kelapa Gading Barat",
+      "kecamatan": "Kelapa Gading"
+    }
+  ],
+  "31.73": [
+    {
+      "code": "31.73.01.1001",
+      "kelurahan": "Cengkareng Barat",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.01.1002",
+      "kelurahan": "Duri Kosambi",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.01.1003",
+      "kelurahan": "Rawa Buaya",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.01.1004",
+      "kelurahan": "Kedaung Kali Angke",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.01.1005",
+      "kelurahan": "Kapuk",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.01.1006",
+      "kelurahan": "Cengkareng Timur",
+      "kecamatan": "Cengkareng"
+    },
+    {
+      "code": "31.73.02.1001",
+      "kelurahan": "Grogol",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1002",
+      "kelurahan": "Tanjung Duren Utara",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1003",
+      "kelurahan": "Tomang",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1004",
+      "kelurahan": "Jelambar",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1005",
+      "kelurahan": "Tanjung Duren Selatan",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1006",
+      "kelurahan": "Jelambar Baru",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.02.1007",
+      "kelurahan": "Wijaya Kusuma",
+      "kecamatan": "Grogol Petamburan"
+    },
+    {
+      "code": "31.73.03.1001",
+      "kelurahan": "Taman Sari",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1002",
+      "kelurahan": "Krukut",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1003",
+      "kelurahan": "Maphar",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1004",
+      "kelurahan": "Tangki",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1005",
+      "kelurahan": "Mangga Besar",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1006",
+      "kelurahan": "Keagungan",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1007",
+      "kelurahan": "Glodok",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.03.1008",
+      "kelurahan": "Pinangsia",
+      "kecamatan": "Taman Sari"
+    },
+    {
+      "code": "31.73.04.1001",
+      "kelurahan": "Tambora",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1002",
+      "kelurahan": "Kali Anyar",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1003",
+      "kelurahan": "Duri Utara",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1004",
+      "kelurahan": "Tanah Sereal",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1005",
+      "kelurahan": "Krendang",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1006",
+      "kelurahan": "Jembatan Besi",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1007",
+      "kelurahan": "Angke",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1008",
+      "kelurahan": "Jembatan Lima",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1009",
+      "kelurahan": "Pekojan",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1010",
+      "kelurahan": "Roa Malaka",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.04.1011",
+      "kelurahan": "Duri Selatan",
+      "kecamatan": "Tambora"
+    },
+    {
+      "code": "31.73.05.1001",
+      "kelurahan": "Kebon Jeruk",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1002",
+      "kelurahan": "Sukabumi Utara",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1003",
+      "kelurahan": "Sukabumi Selatan",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1004",
+      "kelurahan": "Kelapa Dua",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1005",
+      "kelurahan": "Duri Kepa",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1006",
+      "kelurahan": "Kedoya Utara",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.05.1007",
+      "kelurahan": "Kedoya Selatan",
+      "kecamatan": "Kebon Jeruk"
+    },
+    {
+      "code": "31.73.06.1001",
+      "kelurahan": "Kalideres",
+      "kecamatan": "Kalideres"
+    },
+    {
+      "code": "31.73.06.1002",
+      "kelurahan": "Semanan",
+      "kecamatan": "Kalideres"
+    },
+    {
+      "code": "31.73.06.1003",
+      "kelurahan": "Tegal Alur",
+      "kecamatan": "Kalideres"
+    },
+    {
+      "code": "31.73.06.1004",
+      "kelurahan": "Kamal",
+      "kecamatan": "Kalideres"
+    },
+    {
+      "code": "31.73.06.1005",
+      "kelurahan": "Pegadungan",
+      "kecamatan": "Kalideres"
+    },
+    {
+      "code": "31.73.07.1001",
+      "kelurahan": "Palmerah",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.07.1002",
+      "kelurahan": "Slipi",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.07.1003",
+      "kelurahan": "Kota Bambu Utara",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.07.1004",
+      "kelurahan": "Jatipulo",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.07.1005",
+      "kelurahan": "Kemanggisan",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.07.1006",
+      "kelurahan": "Kota Bambu Selatan",
+      "kecamatan": "Pal Merah"
+    },
+    {
+      "code": "31.73.08.1001",
+      "kelurahan": "Kembangan Utara",
+      "kecamatan": "Kembangan"
+    },
+    {
+      "code": "31.73.08.1002",
+      "kelurahan": "Meruya Utara",
+      "kecamatan": "Kembangan"
+    },
+    {
+      "code": "31.73.08.1003",
+      "kelurahan": "Meruya Selatan",
+      "kecamatan": "Kembangan"
+    },
+    {
+      "code": "31.73.08.1004",
+      "kelurahan": "Srengseng",
+      "kecamatan": "Kembangan"
+    },
+    {
+      "code": "31.73.08.1005",
+      "kelurahan": "Joglo",
+      "kecamatan": "Kembangan"
+    },
+    {
+      "code": "31.73.08.1006",
+      "kelurahan": "Kembangan Selatan",
+      "kecamatan": "Kembangan"
+    }
+  ],
+  "31.74": [
+    {
+      "code": "31.74.01.1001",
+      "kelurahan": "Tebet Timur",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1002",
+      "kelurahan": "Tebet Barat",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1003",
+      "kelurahan": "Menteng Dalam",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1004",
+      "kelurahan": "Kebon Baru",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1005",
+      "kelurahan": "Bukit Duri",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1006",
+      "kelurahan": "Manggarai Selatan",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.01.1007",
+      "kelurahan": "Manggarai",
+      "kecamatan": "Tebet"
+    },
+    {
+      "code": "31.74.02.1001",
+      "kelurahan": "Setia Budi",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1002",
+      "kelurahan": "Karet Semanggi",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1003",
+      "kelurahan": "Karet Kuningan",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1004",
+      "kelurahan": "Karet",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1005",
+      "kelurahan": "Menteng Atas",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1006",
+      "kelurahan": "Pasar Manggis",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1007",
+      "kelurahan": "Guntur",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.02.1008",
+      "kelurahan": "Kuningan Timur",
+      "kecamatan": "Setiabudi"
+    },
+    {
+      "code": "31.74.03.1001",
+      "kelurahan": "Mampang Prapatan",
+      "kecamatan": "Mampang Prapatan"
+    },
+    {
+      "code": "31.74.03.1002",
+      "kelurahan": "Bangka",
+      "kecamatan": "Mampang Prapatan"
+    },
+    {
+      "code": "31.74.03.1003",
+      "kelurahan": "Pela Mampang",
+      "kecamatan": "Mampang Prapatan"
+    },
+    {
+      "code": "31.74.03.1004",
+      "kelurahan": "Tegal Parang",
+      "kecamatan": "Mampang Prapatan"
+    },
+    {
+      "code": "31.74.03.1005",
+      "kelurahan": "Kuningan Barat",
+      "kecamatan": "Mampang Prapatan"
+    },
+    {
+      "code": "31.74.04.1001",
+      "kelurahan": "Pasar Minggu",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1002",
+      "kelurahan": "Jati Padang",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1003",
+      "kelurahan": "Cilandak Timur",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1004",
+      "kelurahan": "Ragunan",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1005",
+      "kelurahan": "Pejaten Timur",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1006",
+      "kelurahan": "Pejaten Barat",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.04.1007",
+      "kelurahan": "Kebagusan",
+      "kecamatan": "Pasar Minggu"
+    },
+    {
+      "code": "31.74.05.1001",
+      "kelurahan": "Kebayoran Lama Utara",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.05.1002",
+      "kelurahan": "Pondok Pinang",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.05.1003",
+      "kelurahan": "Cipulir",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.05.1004",
+      "kelurahan": "Grogol Utara",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.05.1005",
+      "kelurahan": "Grogol Selatan",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.05.1006",
+      "kelurahan": "Kebayoran Lama Selatan",
+      "kecamatan": "Kebayoran Lama"
+    },
+    {
+      "code": "31.74.06.1001",
+      "kelurahan": "Cilandak Barat",
+      "kecamatan": "Cilandak"
+    },
+    {
+      "code": "31.74.06.1002",
+      "kelurahan": "Lebak Bulus",
+      "kecamatan": "Cilandak"
+    },
+    {
+      "code": "31.74.06.1003",
+      "kelurahan": "Pondok Labu",
+      "kecamatan": "Cilandak"
+    },
+    {
+      "code": "31.74.06.1004",
+      "kelurahan": "Gandaria Selatan",
+      "kecamatan": "Cilandak"
+    },
+    {
+      "code": "31.74.06.1005",
+      "kelurahan": "Cipete Selatan",
+      "kecamatan": "Cilandak"
+    },
+    {
+      "code": "31.74.07.1001",
+      "kelurahan": "Melawai",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1002",
+      "kelurahan": "Gunung",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1003",
+      "kelurahan": "Kramat Pela",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1004",
+      "kelurahan": "Selong",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1005",
+      "kelurahan": "Rawa Barat",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1006",
+      "kelurahan": "Senayan",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1007",
+      "kelurahan": "Pulo",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1008",
+      "kelurahan": "Petogogan",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1009",
+      "kelurahan": "Gandaria Utara",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.07.1010",
+      "kelurahan": "Cipete Utara",
+      "kecamatan": "Kebayoran Baru"
+    },
+    {
+      "code": "31.74.08.1001",
+      "kelurahan": "Pancoran",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.08.1002",
+      "kelurahan": "Kalibata",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.08.1003",
+      "kelurahan": "Rawajati",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.08.1004",
+      "kelurahan": "Duren Tiga",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.08.1005",
+      "kelurahan": "Pengadegan",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.08.1006",
+      "kelurahan": "Cikoko",
+      "kecamatan": "Pancoran"
+    },
+    {
+      "code": "31.74.09.1001",
+      "kelurahan": "Jagakarsa",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.09.1002",
+      "kelurahan": "Srengseng Sawah",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.09.1003",
+      "kelurahan": "Ciganjur",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.09.1004",
+      "kelurahan": "Lenteng Agung",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.09.1005",
+      "kelurahan": "Tanjung Barat",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.09.1006",
+      "kelurahan": "Cipedak",
+      "kecamatan": "Jagakarsa"
+    },
+    {
+      "code": "31.74.10.1001",
+      "kelurahan": "Pesanggrahan",
+      "kecamatan": "Pesanggrahan"
+    },
+    {
+      "code": "31.74.10.1002",
+      "kelurahan": "Bintaro",
+      "kecamatan": "Pesanggrahan"
+    },
+    {
+      "code": "31.74.10.1003",
+      "kelurahan": "Petukangan Utara",
+      "kecamatan": "Pesanggrahan"
+    },
+    {
+      "code": "31.74.10.1004",
+      "kelurahan": "Petukangan Selatan",
+      "kecamatan": "Pesanggrahan"
+    },
+    {
+      "code": "31.74.10.1005",
+      "kelurahan": "Ulujami",
+      "kecamatan": "Pesanggrahan"
+    }
+  ],
+  "31.75": [
+    {
+      "code": "31.75.01.1001",
+      "kelurahan": "Pisangan Baru",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.01.1002",
+      "kelurahan": "Utan Kayu Utara",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.01.1003",
+      "kelurahan": "Kayu Manis",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.01.1004",
+      "kelurahan": "Palmeriam",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.01.1005",
+      "kelurahan": "Kebon Manggis",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.01.1006",
+      "kelurahan": "Utan Kayu Selatan",
+      "kecamatan": "Matraman"
+    },
+    {
+      "code": "31.75.02.1001",
+      "kelurahan": "Pulo Gadung",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1002",
+      "kelurahan": "Pisangan Timur",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1003",
+      "kelurahan": "Cipinang",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1004",
+      "kelurahan": "Jatinegara Kaum",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1005",
+      "kelurahan": "Rawamangun",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1006",
+      "kelurahan": "Kayu Putih",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.02.1007",
+      "kelurahan": "Jati",
+      "kecamatan": "Pulogadung"
+    },
+    {
+      "code": "31.75.03.1001",
+      "kelurahan": "Kampung Melayu",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1002",
+      "kelurahan": "Bidara Cina",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1003",
+      "kelurahan": "Bali Mester",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1004",
+      "kelurahan": "Rawa Bunga",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1005",
+      "kelurahan": "Cipinang Cempedak",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1006",
+      "kelurahan": "Cipinang Muara",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1007",
+      "kelurahan": "Cipinang Besar Selatan",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.03.1008",
+      "kelurahan": "Cipinang Besar Utara",
+      "kecamatan": "Jatinegara"
+    },
+    {
+      "code": "31.75.04.1001",
+      "kelurahan": "Kramatjati",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1002",
+      "kelurahan": "Tengah",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1003",
+      "kelurahan": "Dukuh",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1004",
+      "kelurahan": "Batu Ampar",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1005",
+      "kelurahan": "Balekambang",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1006",
+      "kelurahan": "Cililitan",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.04.1007",
+      "kelurahan": "Cawang",
+      "kecamatan": "Kramatjati"
+    },
+    {
+      "code": "31.75.05.1001",
+      "kelurahan": "Gedong",
+      "kecamatan": "Pasar Rebo"
+    },
+    {
+      "code": "31.75.05.1002",
+      "kelurahan": "Baru",
+      "kecamatan": "Pasar Rebo"
+    },
+    {
+      "code": "31.75.05.1003",
+      "kelurahan": "Cijantung",
+      "kecamatan": "Pasar Rebo"
+    },
+    {
+      "code": "31.75.05.1004",
+      "kelurahan": "Kalisari",
+      "kecamatan": "Pasar Rebo"
+    },
+    {
+      "code": "31.75.05.1005",
+      "kelurahan": "Pekayon",
+      "kecamatan": "Pasar Rebo"
+    },
+    {
+      "code": "31.75.06.1001",
+      "kelurahan": "Jatinegara",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1002",
+      "kelurahan": "Rawa Terate",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1003",
+      "kelurahan": "Penggilingan",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1004",
+      "kelurahan": "Cakung Timur",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1005",
+      "kelurahan": "Pulo Gebang",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1006",
+      "kelurahan": "Ujung Menteng",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.06.1007",
+      "kelurahan": "Cakung Barat",
+      "kecamatan": "Cakung"
+    },
+    {
+      "code": "31.75.07.1001",
+      "kelurahan": "Duren Sawit",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1002",
+      "kelurahan": "Pondok Bambu",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1003",
+      "kelurahan": "Klender",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1004",
+      "kelurahan": "Pondok Kelapa",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1005",
+      "kelurahan": "Malaka Sari",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1006",
+      "kelurahan": "Malaka Jaya",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.07.1007",
+      "kelurahan": "Pondok Kopi",
+      "kecamatan": "Duren Sawit"
+    },
+    {
+      "code": "31.75.08.1001",
+      "kelurahan": "Makasar",
+      "kecamatan": "Makasar"
+    },
+    {
+      "code": "31.75.08.1002",
+      "kelurahan": "Pinangranti",
+      "kecamatan": "Makasar"
+    },
+    {
+      "code": "31.75.08.1003",
+      "kelurahan": "Kebon Pala",
+      "kecamatan": "Makasar"
+    },
+    {
+      "code": "31.75.08.1004",
+      "kelurahan": "Halim Perdana Kusuma",
+      "kecamatan": "Makasar"
+    },
+    {
+      "code": "31.75.08.1005",
+      "kelurahan": "Cipinang Melayu",
+      "kecamatan": "Makasar"
+    },
+    {
+      "code": "31.75.09.1001",
+      "kelurahan": "Ciracas",
+      "kecamatan": "Ciracas"
+    },
+    {
+      "code": "31.75.09.1002",
+      "kelurahan": "Cibubur",
+      "kecamatan": "Ciracas"
+    },
+    {
+      "code": "31.75.09.1003",
+      "kelurahan": "Kelapa Dua Wetan",
+      "kecamatan": "Ciracas"
+    },
+    {
+      "code": "31.75.09.1004",
+      "kelurahan": "Susukan",
+      "kecamatan": "Ciracas"
+    },
+    {
+      "code": "31.75.09.1005",
+      "kelurahan": "Rambutan",
+      "kecamatan": "Ciracas"
+    },
+    {
+      "code": "31.75.10.1001",
+      "kelurahan": "Cipayung",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1002",
+      "kelurahan": "Cilangkap",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1003",
+      "kelurahan": "Pondok Ranggon",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1004",
+      "kelurahan": "Munjul",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1005",
+      "kelurahan": "Setu",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1006",
+      "kelurahan": "Bambu Apus",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1007",
+      "kelurahan": "Lubang Buaya",
+      "kecamatan": "Cipayung"
+    },
+    {
+      "code": "31.75.10.1008",
+      "kelurahan": "Ceger",
+      "kecamatan": "Cipayung"
+    }
+  ]
+}
