@@ -17,6 +17,7 @@ DISCORD_APP_ID = os.getenv("DISCORD_APPLICATION_ID", "").strip()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 BMKG_CACHE_DIR = BASE_DIR / "data" / "processed" / "bmkg_cache"
+JAKARTA_ADM4_FILE = BASE_DIR / "data" / "jakarta_adm4.json"
 
 JAKARTA_CITIES = {
     "31.71": "Jakarta Pusat",
@@ -28,18 +29,23 @@ JAKARTA_CITIES = {
 
 
 def load_area_codes_by_city(city_prefix: str) -> list[dict[str, str]]:
-    """Membaca daftar kode adm4 & nama kelurahan dari bmkg_cache sesuai prefix kota."""
-    areas: dict[str, dict[str, str]] = {}
+    """Membaca seluruh daftar kode adm4 & nama kelurahan dari data/jakarta_adm4.json."""
+    if JAKARTA_ADM4_FILE.exists():
+        try:
+            with JAKARTA_ADM4_FILE.open("r", encoding="utf-8") as f:
+                all_data = json.load(f)
+            return all_data.get(city_prefix, [])
+        except Exception:
+            pass
 
+    # Fallback ke bmkg_cache jika file referensi belum ada
+    areas: dict[str, dict[str, str]] = {}
     if BMKG_CACHE_DIR.exists():
         for file_path in sorted(BMKG_CACHE_DIR.glob("bmkg_*.json")):
             try:
                 with file_path.open("r", encoding="utf-8") as f:
                     data = json.load(f)
-                code = str(data.get("adm4_code", "")).strip()
-                if not code:
-                    # Fallback ambil dari nama file: bmkg_31_74_01_1004.json -> 31.74.01.1004
-                    code = file_path.stem.replace("bmkg_", "").replace("_", ".")
+                code = str(data.get("adm4_code", "")).strip() or file_path.stem.replace("bmkg_", "").replace("_", ".")
                 if code.startswith(city_prefix):
                     areas[code] = {
                         "code": code,
@@ -50,7 +56,6 @@ def load_area_codes_by_city(city_prefix: str) -> list[dict[str, str]]:
                 continue
 
     return sorted(areas.values(), key=lambda x: x["code"])
-
 
 def verify_discord_signature(signature: str, timestamp: str, body: bytes) -> bool:
     """Memverifikasi tanda tangan Ed25519 dari server Discord."""
@@ -179,7 +184,7 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
         command_name = data.get("name")
         options = {opt["name"]: opt["value"] for opt in data.get("options", [])}
 
-        # /kodearea wilayah:<prefix_kota>
+# /kodearea wilayah:<prefix_kota>
         if command_name == "kodearea":
             city_prefix = str(options.get("wilayah", "31.74")).strip()
             city_name = JAKARTA_CITIES.get(city_prefix, "DKI Jakarta")
@@ -193,7 +198,7 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
                 )
             else:
                 lines = [
-                    f"• `{item['code']}` — **{item['kelurahan']}** (Kec. {item['kecamatan']})"
+                    f"`{item['code']}` **{item['kelurahan']}** ({item['kecamatan']})"
                     for item in area_list
                 ]
                 sample_code = area_list[0]["code"]
@@ -208,7 +213,7 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
                 )
 
             return {"type": 4, "data": {"embeds": [embed]}}
-
+        
         # /cekbanjir -> pakai deferred response (type 5) agar tidak timeout di Vercel
         if command_name == "cekbanjir":
             raw_area = options.get("area_id")
