@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+from pathlib import Path
 from typing import Any, Dict
 
 import httpx
@@ -13,6 +14,42 @@ from src.orchestrator.agent import DiluviumOrchestrator
 router = APIRouter(prefix="/api/discord", tags=["Discord Bot"])
 
 DISCORD_APP_ID = os.getenv("DISCORD_APPLICATION_ID", "").strip()
+
+BASE_DIR = Path(__file__).resolve().parents[2]
+BMKG_CACHE_DIR = BASE_DIR / "data" / "processed" / "bmkg_cache"
+
+JAKARTA_CITIES = {
+    "31.71": "Jakarta Pusat",
+    "31.72": "Jakarta Utara",
+    "31.73": "Jakarta Barat",
+    "31.74": "Jakarta Selatan",
+    "31.75": "Jakarta Timur",
+}
+
+
+def load_area_codes_by_city(city_prefix: str) -> list[dict[str, str]]:
+    """Membaca daftar kode adm4 & nama kelurahan dari bmkg_cache sesuai prefix kota."""
+    areas: dict[str, dict[str, str]] = {}
+
+    if BMKG_CACHE_DIR.exists():
+        for file_path in sorted(BMKG_CACHE_DIR.glob("bmkg_*.json")):
+            try:
+                with file_path.open("r", encoding="utf-8") as f:
+                    data = json.load(f)
+                code = str(data.get("adm4_code", "")).strip()
+                if not code:
+                    # Fallback ambil dari nama file: bmkg_31_74_01_1004.json -> 31.74.01.1004
+                    code = file_path.stem.replace("bmkg_", "").replace("_", ".")
+                if code.startswith(city_prefix):
+                    areas[code] = {
+                        "code": code,
+                        "kelurahan": data.get("kelurahan", "-"),
+                        "kecamatan": data.get("kecamatan", "-"),
+                    }
+            except Exception:
+                continue
+
+    return sorted(areas.values(), key=lambda x: x["code"])
 
 
 def verify_discord_signature(signature: str, timestamp: str, body: bytes) -> bool:
@@ -141,6 +178,36 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
         data = payload.get("data", {})
         command_name = data.get("name")
         options = {opt["name"]: opt["value"] for opt in data.get("options", [])}
+
+        # /kodearea wilayah:<prefix_kota>
+        if command_name == "kodearea":
+            city_prefix = str(options.get("wilayah", "31.74")).strip()
+            city_name = JAKARTA_CITIES.get(city_prefix, "DKI Jakarta")
+            area_list = load_area_codes_by_city(city_prefix)
+
+            if not area_list:
+                embed = build_discord_embed(
+                    title=f"📍 Kode Area — {city_name}",
+                    description="Belum ada data kelurahan terpantau untuk wilayah ini.",
+                    siaga_level="Siaga 4",
+                )
+            else:
+                lines = [
+                    f"• `{item['code']}` — **{item['kelurahan']}** (Kec. {item['kecamatan']})"
+                    for item in area_list
+                ]
+                sample_code = area_list[0]["code"]
+                desc = (
+                    "\n".join(lines)
+                    + f"\n\n_Salin kode di atas untuk cek banjir, contoh:_ `/cekbanjir area_id:{sample_code}`"
+                )
+                embed = build_discord_embed(
+                    title=f"📍 Daftar Kode Area (adm4) — {city_name}",
+                    description=desc,
+                    siaga_level="Siaga 4",
+                )
+
+            return {"type": 4, "data": {"embeds": [embed]}}
 
         # /cekbanjir -> pakai deferred response (type 5) agar tidak timeout di Vercel
         if command_name == "cekbanjir":
