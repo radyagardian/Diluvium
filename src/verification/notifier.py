@@ -93,6 +93,30 @@ def build_discord_embed(title: str, description: str, siaga_level: str) -> Dict[
         "footer": {"text": "Diluvium EWS • Sistem Peringatan Dini Banjir DKI Jakarta"},
     }
 
+PREFERRED_ALERT_CHANNEL_KEYWORDS = (
+    "flood",
+    "banjir",
+    "alert",
+    "peringatan",
+    "siaga",
+    "ews",
+    "announcement",
+    "pengumuman",
+)
+
+
+def _rank_text_channels(channels: list[Dict[str, Any]]) -> list[Dict[str, Any]]:
+    """Memprioritaskan channel teks bertema banjir/alert, lalu 'general', lalu urutan posisi."""
+    text_channels = [c for c in channels if c.get("type") in (0, 5)]
+
+    def sort_key(ch: Dict[str, Any]):
+        name = str(ch.get("name", "")).lower()
+        is_preferred = any(kw in name for kw in PREFERRED_ALERT_CHANNEL_KEYWORDS)
+        is_general = name in ("general", "umum", "chat")
+        pos = int(ch.get("position", 999))
+        return (0 if is_preferred else (1 if is_general else 2), pos)
+
+    return sorted(text_channels, key=sort_key)
 
 async def send_discord_simulation_alert(
     area_id: str,
