@@ -14,7 +14,7 @@ from src.orchestrator.agent import DiluviumOrchestrator
 router = APIRouter(prefix="/api/discord", tags=["Discord Bot"])
 
 DISCORD_APP_ID = os.getenv("DISCORD_APPLICATION_ID", "").strip()
-DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
+DISCORD_BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN", "").strip()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 BMKG_CACHE_DIR = BASE_DIR / "data" / "processed" / "bmkg_cache"
@@ -107,10 +107,10 @@ async def send_discord_simulation_alert(
     estimated_arrival_hours: float,
     is_maintenance_test: bool = True,
 ) -> Dict[str, Any]:
-    """Mengirim simulasi peringatan Siaga 1–4 ke channel Discord melalui Webhook."""
-    webhook_url = os.getenv("DISCORD_WEBHOOK_URL", "").strip() or DISCORD_WEBHOOK_URL
-    if not webhook_url:
-        raise ValueError("DISCORD_WEBHOOK_URL belum dikonfigurasi di environment variables.")
+    """Menyiarkan simulasi peringatan Siaga 1–4 ke seluruh server tempat bot Diluvium berada."""
+    bot_token = os.getenv("DISCORD_BOT_TOKEN", "").strip() or DISCORD_BOT_TOKEN
+    if not bot_token:
+        raise ValueError("DISCORD_BOT_TOKEN belum dikonfigurasi di environment variables.")
 
     badge = "🛠️ [SIMULASI MAINTENANCE] " if is_maintenance_test else "🚨 "
     title = f"{badge}Peringatan Dini Banjir ({siaga_level}) — {area_name}"
@@ -133,21 +133,68 @@ async def send_discord_simulation_alert(
         siaga_level=siaga_level,
     )
 
-    async with httpx.AsyncClient(timeout=15.0) as client:
-        resp = await client.post(
-            webhook_url,
-            json={
-                "username": "Diluvium EWS",
-                "embeds": [embed],
-            },
+    headers = {
+        "Authorization": f"Bot {bot_token}",
+        "Content-Type": "application/json",
+    }
+    base_url = "https://discord.com/api/v10"
+
+    delivered_servers: list[str] = []
+    failed_servers: list[str] = []
+
+    async with httpx.AsyncClient(timeout=20.0, headers=headers) as client:
+        # 1. Ambil daftar semua server (guilds) tempat bot berada
+        guilds_resp = await client.get(f"{base_url}/users/@me/guilds")
+        guilds_resp.raise_for_status()
+        guilds = guilds_resp.json()
+
+        if not guilds:
+            raise ValueError("Bot Diluvium belum ditambahkan ke server Discord mana pun.")
+
+        # 2. Kirim embed ke satu channel teks terbaik di setiap server
+        for guild in guilds:
+            guild_id = guild.get("id")
+            guild_name = guild.get("name", guild_id)
+            try:
+                ch_resp = await client.get(f"{base_url}/guilds/{guild_id}/channels")
+                if ch_resp.status_code != 200:
+                    failed_servers.append(f"{guild_name} (channels HTTP {ch_resp.status_code})")
+                    continue
+
+                candidates = _rank_text_channels(ch_resp.json())
+                sent = False
+                for ch in candidates:
+                    post_resp = await client.post(
+                        f"{base_url}/channels/{ch['id']}/messages",
+                        json={"embeds": [embed]},
+                    )
+                    if post_resp.status_code in (200, 201):
+                        delivered_servers.append(f"{guild_name} (#{ch.get('name')})")
+                        sent = True
+                        break
+                    # Jika 403 (bot tidak punya izin kirim di channel ini), coba channel berikutnya
+                    if post_resp.status_code == 403:
+                        continue
+
+                if not sent:
+                    failed_servers.append(f"{guild_name} (no writable text channel)")
+            except Exception as e:
+                failed_servers.append(f"{guild_name} ({e})")
+
+    if not delivered_servers:
+        raise RuntimeError(
+            f"Gagal mengirim ke seluruh server ({len(guilds)}): {', '.join(failed_servers)}"
         )
-        resp.raise_for_status()
 
     return {
         "delivered": True,
         "channel": "discord",
         "siaga_level": siaga_level,
         "area_id": area_id,
+        "delivered_count": len(delivered_servers),
+        "total_servers": len(guilds),
+        "delivered_servers": delivered_servers,
+        "failed_servers": failed_servers,
     }
 
 

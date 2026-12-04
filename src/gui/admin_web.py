@@ -423,7 +423,7 @@ async def trigger_test_alert(
     hazard_pred = calc_engine.calculate_hazard(calc_input)
 
     try:
-        await send_discord_simulation_alert(
+        dispatch_result = await send_discord_simulation_alert(
             area_id=target_area_id,
             area_name=target_area_name,
             siaga_level=chosen_siaga,
@@ -437,14 +437,20 @@ async def trigger_test_alert(
             is_maintenance_test=True,
         )
     except Exception as e:
-        raise HTTPException(status_code=502, detail=f"Discord webhook dispatch failed: {e}")
+        raise HTTPException(status_code=502, detail=f"Discord broadcast failed: {e}")
+
+    delivered_count = dispatch_result.get("delivered_count", 0)
+    total_servers = dispatch_result.get("total_servers", 0)
 
     return {
         "status": "success",
         "siaga_level": chosen_siaga,
+        "delivered_count": delivered_count,
+        "total_servers": total_servers,
         "message": (
-            f"[DIAGNOSTIC] Discord simulation delivered (200 OK) | {chosen_siaga} | "
-            f"Area: {target_area_name} | Pred Depth: {hazard_pred.predicted_depth_cm} cm | "
+            f"[DIAGNOSTIC] Discord broadcast delivered to {delivered_count}/{total_servers} servers | "
+            f"{chosen_siaga} | Area: {target_area_name} | "
+            f"Pred Depth: {hazard_pred.predicted_depth_cm} cm | "
             f"ETA: {format_hours_to_eta(hazard_pred.estimated_arrival_hours)}"
         ),
     }
