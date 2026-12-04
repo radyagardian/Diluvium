@@ -44,6 +44,7 @@ export default function AdminDashboard() {
 
   const [telemetry, setTelemetry] = useState(null);
   const [selectedArea, setSelectedArea] = useState('auto');
+  const [simSiaga, setSimSiaga] = useState('Siaga 2');
   const [actionLoading, setActionLoading] = useState(false);
   const [logs, setLogs] = useState([
     { time: new Date().toLocaleTimeString(), text: 'Console ready. Waiting for telemetry...', isError: false },
@@ -126,11 +127,25 @@ export default function AdminDashboard() {
 
   async function triggerTestAlert() {
     setActionLoading(true);
-    appendLog('Dispatching diagnostic test alert (BMKG refresh + calculation)...');
+    const matchedArea = (telemetry?.available_areas || []).find(
+      (a) => a.adm4_code === selectedArea
+    );
+    const targetAreaId = selectedArea !== 'auto' ? selectedArea : '31.75.03.1002';
+    const targetAreaName = matchedArea?.label || 'Kampung Melayu, Jatinegara';
+
+    appendLog(`Dispatching ${simSiaga} simulation alert to Discord (${targetAreaName})...`);
     try {
       const res = await fetch(`${API_BASE}/api/admin/test-alert`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          siaga_level: simSiaga,
+          area_id: targetAreaId,
+          area_name: targetAreaName,
+        }),
       });
       if (res.status === 401) {
         handleLogout('Session expired. Please sign in again.');
@@ -550,13 +565,35 @@ export default function AdminDashboard() {
             </div>
 
             <div className="mt-6 flex flex-col gap-3">
+              {/* Siaga Simulation Level Selector */}
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#09090b] px-3.5 py-2">
+                <label
+                  htmlFor="simSiagaSelect"
+                  className="text-xs font-medium text-zinc-400"
+                >
+                  Simulation Drill Level
+                </label>
+                <select
+                  id="simSiagaSelect"
+                  value={simSiaga}
+                  onChange={(e) => setSimSiaga(e.target.value)}
+                  disabled={actionLoading}
+                  className="rounded-lg border border-white/15 bg-[#0c0c0f] px-2.5 py-1 font-mono text-xs text-zinc-200 focus:border-sky-400 focus:outline-none disabled:opacity-50"
+                >
+                  <option value="Siaga 4">Siaga 4 (Normal)</option>
+                  <option value="Siaga 3">Siaga 3 (Waspada)</option>
+                  <option value="Siaga 2">Siaga 2 (Siaga)</option>
+                  <option value="Siaga 1">Siaga 1 (Awas)</option>
+                </select>
+              </div>
+
               <button
                 onClick={triggerTestAlert}
                 disabled={actionLoading}
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-medium text-white transition hover:border-sky-400/60 hover:bg-sky-400/10 disabled:opacity-50"
               >
                 <Send className="h-4 w-4 text-sky-400" />
-                Run Diagnostic Dispatch (Telegram / Discord)
+                Run Diagnostic Dispatch (Discord)
               </button>
 
               <button
@@ -582,7 +619,7 @@ export default function AdminDashboard() {
               System Audit Log
             </div>
 
-            <div className="mt-4 h-40 overflow-y-auto rounded-xl border border-white/10 bg-[#070709] p-4 font-mono text-xs leading-relaxed">
+            <div className="mt-4 h-44 overflow-y-auto rounded-xl border border-white/10 bg-[#070709] p-4 font-mono text-xs leading-relaxed">
               {logs.map((entry, idx) => (
                 <div key={idx} className="mb-1.5">
                   <span className="text-zinc-600">[{entry.time}]</span>{' '}

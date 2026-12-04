@@ -1,9 +1,9 @@
 {
   "gate_name": "Karet",
   "river_name": "Banjir Kanal Barat",
-  "water_level_cm": 280.0,
+  "water_level_cm": 270.0,
   "status_siaga": "Normal",
   "trend": "STABLE",
-  "timestamp": "2026-11-27T16:10:03.414807",
+  "timestamp": "2026-11-27T18:51:24.720134",
   "is_cached": false
 }

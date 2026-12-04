@@ -1,9 +1,9 @@
 {
   "gate_name": "Waduk Pluit",
   "river_name": "Polder Pluit",
-  "water_level_cm": -175.0,
+  "water_level_cm": -180.0,
   "status_siaga": "Normal",
   "trend": "STABLE",
-  "timestamp": "2026-11-27T16:10:03.417255",
+  "timestamp": "2026-11-27T18:51:24.723019",
   "is_cached": false
 }

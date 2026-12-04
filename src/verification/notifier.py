@@ -14,6 +14,7 @@ from src.orchestrator.agent import DiluviumOrchestrator
 router = APIRouter(prefix="/api/discord", tags=["Discord Bot"])
 
 DISCORD_APP_ID = os.getenv("DISCORD_APPLICATION_ID", "").strip()
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "").strip()
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 BMKG_CACHE_DIR = BASE_DIR / "data" / "processed" / "bmkg_cache"
@@ -57,6 +58,7 @@ def load_area_codes_by_city(city_prefix: str) -> list[dict[str, str]]:
 
     return sorted(areas.values(), key=lambda x: x["code"])
 
+
 def verify_discord_signature(signature: str, timestamp: str, body: bytes) -> bool:
     """Memverifikasi tanda tangan Ed25519 dari server Discord."""
     public_key = os.getenv("DISCORD_PUBLIC_KEY", "").strip()
@@ -89,6 +91,63 @@ def build_discord_embed(title: str, description: str, siaga_level: str) -> Dict[
         "description": description[:4000],
         "color": color,
         "footer": {"text": "Diluvium EWS • Sistem Peringatan Dini Banjir DKI Jakarta"},
+    }
+
+
+async def send_discord_simulation_alert(
+    area_id: str,
+    area_name: str,
+    siaga_level: str,
+    rainfall_mm: float,
+    katulampa_cm: float,
+    depok_cm: float,
+    manggarai_cm: float,
+    predicted_depth_cm: float,
+    inundation_radius_km: float,
+    estimated_arrival_hours: float,
+    is_maintenance_test: bool = True,
+) -> Dict[str, Any]:
+    """Mengirim simulasi peringatan Siaga 1–4 ke channel Discord melalui Webhook."""
+    webhook_url = os.getenv("DISCORD_WEBHOOK_URL", "").strip() or DISCORD_WEBHOOK_URL
+    if not webhook_url:
+        raise ValueError("DISCORD_WEBHOOK_URL belum dikonfigurasi di environment variables.")
+
+    badge = "🛠️ [SIMULASI MAINTENANCE] " if is_maintenance_test else "🚨 "
+    title = f"{badge}Peringatan Dini Banjir ({siaga_level}) — {area_name}"
+    desc = (
+        f"**Status Peringatan:** `{siaga_level}`\n"
+        f"**Kode Wilayah (adm4):** `{area_id}`\n"
+        f"**Curah Hujan Simulasi:** `{rainfall_mm:.1f} mm/jam`\n"
+        f"**TMA Pintu Air:** Katulampa `{katulampa_cm:.0f} cm` | "
+        f"Depok `{depok_cm:.0f} cm` | Manggarai `{manggarai_cm:.0f} cm`\n"
+        f"**Prediksi Genangan:** `{predicted_depth_cm:.1f} cm` "
+        f"(Radius `{inundation_radius_km:.2f} km`)\n"
+        f"**Estimasi Air Tiba:** `{estimated_arrival_hours:.1f} jam`\n\n"
+        f"_Pesan ini dikirim dari panel **Manual Overrides & Diagnostics** "
+        f"untuk pengujian sistem peringatan dini Diluvium._"
+    )
+
+    embed = build_discord_embed(
+        title=title,
+        description=desc,
+        siaga_level=siaga_level,
+    )
+
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        resp = await client.post(
+            webhook_url,
+            json={
+                "username": "Diluvium EWS",
+                "embeds": [embed],
+            },
+        )
+        resp.raise_for_status()
+
+    return {
+        "delivered": True,
+        "channel": "discord",
+        "siaga_level": siaga_level,
+        "area_id": area_id,
     }
 
 
@@ -184,7 +243,7 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
         command_name = data.get("name")
         options = {opt["name"]: opt["value"] for opt in data.get("options", [])}
 
-# /kodearea wilayah:<prefix_kota>
+        # /kodearea wilayah:<prefix_kota>
         if command_name == "kodearea":
             city_prefix = str(options.get("wilayah", "31.74")).strip()
             city_name = JAKARTA_CITIES.get(city_prefix, "DKI Jakarta")
@@ -213,7 +272,7 @@ async def discord_interactions(request: Request, background_tasks: BackgroundTas
                 )
 
             return {"type": 4, "data": {"embeds": [embed]}}
-        
+
         # /cekbanjir -> pakai deferred response (type 5) agar tidak timeout di Vercel
         if command_name == "cekbanjir":
             raw_area = options.get("area_id")

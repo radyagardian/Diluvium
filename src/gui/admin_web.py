@@ -4,6 +4,7 @@ import asyncio
 from datetime import datetime
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Optional
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -21,6 +22,10 @@ from src.calculation.engine import (
 )
 from src.schemas import CalculationInput
 from src.orchestrator.agent import DiluviumOrchestrator
+from src.verification.notifier import (
+    router as discord_router,
+    send_discord_simulation_alert,
+)
 
 load_dotenv()
 
@@ -54,6 +59,14 @@ SYSTEM_STATE = {
     "hydro_labels": ["18:00", "19:00", "20:00", "21:00", "22:00", "23:00"],
     "hydro_manggarai": [690.0, 705.0, 720.0, 740.0, 752.0, 760.0],
     "hydro_katulampa": [60.0, 95.0, 110.0, 90.0, 85.0, 80.0],
+}
+
+# Preset hydrological telemetry values for Siaga 1–4 maintenance simulation drills
+SIAGA_SIMULATION_PRESETS = {
+    "Siaga 1": {"katulampa_cm": 215.0, "depok_cm": 360.0, "manggarai_cm": 960.0, "rainfall_mm": 115.0},
+    "Siaga 2": {"katulampa_cm": 165.0, "depok_cm": 285.0, "manggarai_cm": 810.0, "rainfall_mm": 78.0},
+    "Siaga 3": {"katulampa_cm": 105.0, "depok_cm": 215.0, "manggarai_cm": 700.0, "rainfall_mm": 45.0},
+    "Siaga 4": {"katulampa_cm": 50.0, "depok_cm": 135.0, "manggarai_cm": 580.0, "rainfall_mm": 8.0},
 }
 
 
@@ -148,8 +161,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from src.verification.notifier import router as discord_router
-
 app.include_router(discord_router)
 
 supabase_url = os.getenv("SUPABASE_URL", "")
@@ -167,6 +178,12 @@ PROJECT_ROOT = Path(BASE_DIR).parent.parent
 class AdminLogin(BaseModel):
     email: str
     password: str
+
+
+class DiagnosticSimulationRequest(BaseModel):
+    siaga_level: str = "Siaga 2"
+    area_id: Optional[str] = None
+    area_name: Optional[str] = None
 
 
 def verify_admin_token(authorization: str | None) -> None:
@@ -369,7 +386,10 @@ async def toggle_fallback(authorization: str | None = Header(default=None)):
 
 
 @app.post("/api/admin/test-alert")
-async def trigger_test_alert(authorization: str | None = Header(default=None)):
+async def trigger_test_alert(
+    sim: Optional[DiagnosticSimulationRequest] = None,
+    authorization: str | None = Header(default=None),
+):
     verify_admin_token(authorization)
 
     await refresh_bmkg_cache_task()
@@ -381,13 +401,51 @@ async def trigger_test_alert(authorization: str | None = Header(default=None)):
     SYSTEM_STATE["tokens_verification"] += 30
     SYSTEM_STATE["tokens_used"] += 135
 
-    payload = build_telemetry_payload()
+    chosen_siaga = (
+        sim.siaga_level
+        if (sim and sim.siaga_level in SIAGA_SIMULATION_PRESETS)
+        else "Siaga 2"
+    )
+    preset = SIAGA_SIMULATION_PRESETS[chosen_siaga]
+
+    target_area_id = (sim.area_id if sim and sim.area_id else "31.75.03.1002").strip()
+    target_area_name = (
+        sim.area_name if sim and sim.area_name else "Kampung Melayu, Jatinegara"
+    ).strip()
+
+    calc_input = CalculationInput(
+        katulampa_level_cm=preset["katulampa_cm"],
+        depok_level_cm=preset["depok_cm"],
+        manggarai_level_cm=preset["manggarai_cm"],
+        rainfall_rate_mm=preset["rainfall_mm"],
+        area_id=target_area_id,
+    )
+    hazard_pred = calc_engine.calculate_hazard(calc_input)
+
+    try:
+        await send_discord_simulation_alert(
+            area_id=target_area_id,
+            area_name=target_area_name,
+            siaga_level=chosen_siaga,
+            rainfall_mm=preset["rainfall_mm"],
+            katulampa_cm=preset["katulampa_cm"],
+            depok_cm=preset["depok_cm"],
+            manggarai_cm=preset["manggarai_cm"],
+            predicted_depth_cm=hazard_pred.predicted_depth_cm,
+            inundation_radius_km=hazard_pred.inundation_radius_km,
+            estimated_arrival_hours=hazard_pred.estimated_arrival_hours,
+            is_maintenance_test=True,
+        )
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Discord webhook dispatch failed: {e}")
 
     return {
         "status": "success",
+        "siaga_level": chosen_siaga,
         "message": (
-            f"[DIAGNOSTIC] Delivery verified (200 OK) | Area: {payload['highest_risk_area']} | "
-            f"Pred Depth: {payload['predicted_depth_cm']} cm | ETA: {payload['estimated_arrival_eta']}"
+            f"[DIAGNOSTIC] Discord simulation delivered (200 OK) | {chosen_siaga} | "
+            f"Area: {target_area_name} | Pred Depth: {hazard_pred.predicted_depth_cm} cm | "
+            f"ETA: {format_hours_to_eta(hazard_pred.estimated_arrival_hours)}"
         ),
     }
 
